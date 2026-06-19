@@ -203,13 +203,13 @@ class ConfluenceConnector(BaseConnector):
                 "Confluence URL required. Set via:\n"
                 "  export CONFLUENCE_URL=https://company.atlassian.net"
             )
-        if not self._token:
-            raise ValueError(
-                "Confluence API token required. Set via:\n"
-                "  export CONFLUENCE_TOKEN=<api_token>"
-            )
+        # if not self._token:
+        #     raise ValueError(
+        #         "Confluence API token required. Set via:\n"
+        #         "  export CONFLUENCE_TOKEN=<api_token>"
+        #     )
 
-        if not self._user:
+        if self._token and not self._user:
             headers["Authorization"] = f"Bearer {self._token}"
 
         self._http = httpx.Client(
